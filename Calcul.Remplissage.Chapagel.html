@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+    <title>Mon Calculateur CHAMPAGEL</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        body {
+
+            background-image: url('https://i.goopics.net/y4kp3n.jpg');
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+
+            font-family: Arial, sans-serif;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            height: 100vh;
+
+            margin: 0;
+
+            position: relative;
+
+        }
+
+
+
+        /* Positionnement précis du logo */
+
+        .logo-container {
+
+            position: absolute;
+
+            top: 20px;
+
+            left: 20px;
+
+            z-index: 999;
+
+        }
+
+
+
+        .logo-container img {
+
+            width: 180px; /* Ajuste la taille ici */
+
+            height: auto;
+
+            display: block;
+	    transition: width 0.3s ease;
+
+        }
+
+
+
+        .calculateur-box {
+
+            background: rgba(255, 255, 255, 0.92);
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+
+            text-align: center;
+
+            width: 350px;
+	    max-width: 400px; /* Largeur max sur PC, s'adapte sur mobile */
+
+            box-sizing: border-box;        }
+
+
+
+        input {
+
+            width: 100%;
+
+            padding: 10px;
+
+            margin: 8px 0;
+
+            box-sizing: border-box;
+
+            border: 1px solid #ccc;
+
+            border-radius: 5px;
+	    font-size: 16px;
+
+        }
+
+
+
+        button {
+
+            width: 100%;
+
+            padding: 12px;
+
+            background-color: #4CAF50;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+            font-size: 16px;
+
+            margin-top: 10px;
+
+        }
+
+
+
+        button:hover { background-color: #45a049; }
+
+
+
+        .result-area {
+
+            margin-top: 20px;
+
+            padding: 10px;
+
+            background: #f0f0f0;
+
+            border-radius: 8px;
+
+        }
+
+
+
+        .footer {
+
+            margin-top: 15px;
+
+            color: white;
+
+            font-weight: bold;
+
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+
+        }
+/* --- ADAPTATION MOBILE (ÉCRANS DE MOINS DE 600PX) --- */
+
+        @media (max-width: 600px) {
+
+            body {
+
+                justify-content: flex-start; /* Aligne vers le haut pour laisser de la place au clavier */
+
+                padding-top: 100px;
+ 
+            }
+
+
+
+            .logo-container {
+
+                left: 50%;
+
+                transform: translateX(-50%); /* Centre le logo en haut sur mobile */
+
+                top: 15px;
+
+            }
+
+
+
+            .logo-container img {
+
+                width: 80px; // Logo plus petit sur téléphone //
+            }
+
+
+
+            .calculateur-box {
+
+                padding: 20px;
+
+            }
+
+
+
+            h2 {
+
+                font-size: 1.2em;
+
+            }
+
+	 }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <div class="logo-container">
+
+
+        <!-- Utilisation du lien direct Goopics avec un paramètre pour forcer l'affichage -->
+
+        <img src="https://i.goopics.net/ue1x4y.jpg" alt="Logo LGCF">
+
+    </div>
+
+
+
+    <div class="calculateur-box">
+
+        <h2 style="margin-top:0">Remplissage Champagel</h2>
+
+        
+
+        <label>R&eacutefractom&egravetre Valeur 1</label>
+
+        <input type="number" id="n5" step="0.0001">
+
+
+
+        <label>R&eacutefractom&egravetre Valeur 2</label>
+
+        <input type="number" id="n4" step="0.0001">
+
+
+
+        <label>Volume Actuel Champagel (L)</label>
+
+        <input type="number" id="n2">
+
+
+
+        <label>Volume Manquant (L)</label>
+
+        <input type="number" id="n3">
+
+
+
+        <button onclick="calculer()">CALCULER</button>
+
+
+
+        <div class="result-area">
+
+
+	    <div><b><span id="r3">-</span></b></div>
+
+	    <div><b><span id="r4">-</span></b></div>
+
+
+	    <br>
+
+            <div>Glycol : <b><span id="r1">0</span> L &agrave ajouter</b></div>
+
+            <div>Eau : <b><span id="r2">0</span> L &agrave ajouter</b></div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <div class="footer">* By LGCF *</div>
+
+
+
+    <script>
+
+    function calculer() {
+
+        const val5 = parseFloat(document.getElementById('n5').value);
+
+        const val4 = parseFloat(document.getElementById('n4').value);
+
+        const val2 = parseFloat(document.getElementById('n2').value);
+
+        const val3 = parseFloat(document.getElementById('n3').value);
+
+        
+
+        const n1 = (val5 + val4) / 2;
+
+        const C = 1.3746, D = 1.4000;
+
+
+
+        if (isNaN(n1) || n1 < C || n1 > D) {
+
+            alert("Erreur : Valeurs hors limites. Prevenir le Superviseur ou Referant.");
+
+            return;
+
+        }
+
+
+
+
+        let g = 0, e = 0;
+	let messageR3 = "";
+	let messageR4 = "";
+
+	 
+        //  Conditions simplifiées
+
+
+        if (n1 < 1.3950 && n1 > 1.3923) { g = val3 * 0.6; e = val3 * 0.4; messageR3 = "Solution champagel correcte"; 
+messageR4 = "Ajouter le niveau avec une solution 60/40"; }
+
+        else if (n1 >= 1.3950) { e = (val2 - val3) * 0.03;  messageR3 = "Concentration trop haute"; 
+messageR4 = "Dilution avec de l'eau avant remplissage"; }
+
+        else if (n1 > 1.3915) { g = val2 * 0.03; messageR3 = "Concentration trop basse"; 
+messageR4 = "Ajustement en glycol avant remplissage"; }
+
+        else if (n1 > 1.3906) { g = val2 * 0.05; messageR3 = "Concentration trop basse"; 
+messageR4 = "Ajustement en glycol avant remplissage"; }
+
+        else if (n1 > 1.3896) { g = val2 * 0.08; messageR3 = "Concentration trop basse"; 
+messageR4 = "Ajustement en glycol avant remplissage"; }
+
+        else if (n1 > 1.3887) { g = val2 * 0.10; messageR3 = "Concentration trop basse"; 
+messageR4 = "Ajustement en glycol avant remplissage"; }
+
+        else if (n1 > 1.3878) { g = val2 * 0.13; messageR3 = "Concentration trop basse"; 
+messageR4 = "Ajustement en glycol avant remplissage"; }
+
+        else if (n1 > 1.3869) { g = val2 * 0.15; messageR3 = "Concentration trop basse"; 
+messageR4 = "Ajustement en glycol avant remplissage"; }
+
+        else if (n1 > 1.3860) { g = val2 * 0.18; messageR3 = "Concentration trop basse"; 
+messageR4 = "Ajustement en glycol avant remplissage"; }
+
+        else if (n1 > 1.3841) { g = val2 * 0.20; messageR3 = "Concentration trop basse"; 
+messageR4 = "Ajustement en glycol avant remplissage"; }
+
+        else if (n1 > 1.3823) { g = val2 * 0.25; messageR3 = "Concentration trop basse"; 
+messageR4 = "Ajustement en glycol avant remplissage"; }
+
+        else if (n1 > 1.3794) { g = val2 * 0.30; messageR3 = "Concentration trop basse"; 
+messageR4 = "Ajustement en glycol avant remplissage"; }
+
+        else if (n1 > 1.3746) { g = val2 * 0.38; messageR3 = "Concentration trop basse"; 
+messageR4 = "Ajustement en glycol avant remplissage"; }
+
+        else { g = val2 * 0.50; messageR3 = "Concentration trop basse"; 
+messageR4 = "Ajustement en glycol avant remplissage"; }
+
+ 
+
+
+        document.getElementById('r1').innerText = g.toFixed(0);
+
+        document.getElementById('r2').innerText = e.toFixed(0);
+        document.getElementById('r3').innerText = messageR3;
+        document.getElementById('r4').innerText = messageR4;
+
+
+	}
+
+    </script>
+
+</body>
+
+</html>
